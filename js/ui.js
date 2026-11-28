@@ -24,10 +24,22 @@ export function card(c, mini = false) {
 
 export const cardRow = (cards, mini) => el('div', { class: 'cards' }, cards.map((c) => card(c, mini)));
 
-export function feedback(verdict, title, reason) {
+// The exact figures, for anyone who wants them.
+function numberLines(n = {}) {
+  const p = (x) => `${Math.round(x * 100)}%`;
+  return [
+    n.need !== undefined && `Needed to break even: ${p(n.need)}`,
+    n.foldChance !== undefined && `Chance everyone folds: ${p(n.foldChance)}`,
+    n.equity !== undefined && `Chance to win${n.foldChance !== undefined ? ' if called' : ''}: ${p(n.equity)}`,
+  ].filter(Boolean);
+}
+
+export function feedback(verdict, title, reason, numbers) {
+  const lines = numberLines(numbers);
   return el('div', { class: `feedback ${verdict}` },
     el('div', {}, el('span', { class: `verdict ${verdict}` }, verdict), ` · ${title}`),
-    el('p', {}, reason));
+    el('p', {}, reason),
+    lines.length ? el('details', {}, el('summary', {}, 'Show the numbers'), lines.map((l) => el('div', { class: 'small dim' }, l))) : null);
 }
 
 // Keeps a "#42" label current once the laptop assigns the number.

@@ -166,7 +166,7 @@ function coachPanel() {
   if (!record.decisions.length) return null;
   if (!show) return el('p', { class: 'dim' }, 'Coach notes will appear when the hand ends.');
   const items = record.decisions.map((d) => feedback(d.verdict,
-    `${d.street}: you chose ${d.canCheck && d.choice === 'call' ? 'check' : CHOICE_WORDS[d.choice]}, coach prefers ${d.bestWords}`, d.reason));
+    `${d.street}: you chose ${d.canCheck && d.choice === 'call' ? 'check' : CHOICE_WORDS[d.choice]}, coach prefers ${d.bestWords}`, d.reason, d.numbers));
   return el('div', {}, el('h2', {}, 'Coach'), items.reverse());
 }
 

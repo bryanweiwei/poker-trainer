@@ -124,6 +124,7 @@ export function formatRecord(r) {
     out.push(`Drill: ${r.skill}`);
     out.push(`My cards: ${cardsStr(r.hole)}${r.board.length ? ` | Board: ${cardsStr(r.board)}` : ''}${r.position ? ` | Seat: ${r.position}` : ''}`);
     out.push(`Situation: ${r.story} ${r.question}`);
+    for (const t of r.thinking || []) out.push(`  Thinking: "${t.ask}" I said "${t.choice}" (${t.right ? 'right' : 'wrong'}). ${t.why}`);
     out.push(adviceLine(r.decision));
     return out.join('\n');
   }

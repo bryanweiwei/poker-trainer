@@ -7,6 +7,8 @@ import { createTable, startHand, act, legalActions, buildPots } from '../js/engi
 import { botAction } from '../js/bots.js';
 import { coachSpot, gradeAction } from '../js/coach.js';
 import { formatRecord } from '../js/log.js';
+import { stepsFor, stepRight } from '../js/think.js';
+import { odds } from '../js/words.js';
 import { RANKINGS, rankingIndex } from '../js/side.js';
 
 const score = (s) => evaluate(parseCards(s));
@@ -223,4 +225,23 @@ test('hand rankings panel highlights the right row', () => {
   assert.equal(rankingIndex(parseCards('7s 7h')), 8);
   assert.equal(rankingIndex(parseCards('As 7h')), 9);
   assert.equal(rankingIndex([]), -1);
+});
+
+test('thinking steps are answerable and explanations avoid percentages', () => {
+  const rng = seededRng(31);
+  for (const skill of Object.keys(DRILLS)) {
+    for (let i = 0; i < 150; i++) {
+      const spot = makeSpot(skill, rng);
+      assert.ok(!spot.answer.reason.includes('%'), spot.answer.reason);
+      const steps = stepsFor(spot);
+      assert.equal(steps.length > 0, skill !== 'strength');
+      for (const s of steps) {
+        assert.ok(s.options.some((o) => o.id === s.answer), `${skill}: ${s.answer}`);
+        assert.ok(stepRight(s, s.answer));
+        assert.ok(!/undefined|NaN|%/.test(s.ask + s.why), s.why);
+      }
+    }
+  }
+  assert.equal(odds(0.25), 'about 1 time in 4');
+  assert.equal(odds(0.99), 'nearly always');
 });

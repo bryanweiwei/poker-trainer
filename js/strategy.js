@@ -3,6 +3,7 @@
 import {
   RANKS, CATEGORY, rankOf, suitOf, rankChar, evaluate, categoryOf, straightHigh, equity, newDeck,
 } from './cards.js';
+import { odds } from './words.js';
 
 export const VERDICTS = ['good', 'close', 'mistake'];
 export const pct = (x) => `${Math.round(x * 100)}%`;
@@ -422,7 +423,7 @@ export function facingBetAdvice({ hole, board, pot, toCall, opponents, rng, iter
   if (!river && hand.label === 'marginal') usable = eq * 0.85;
   if (!river && hand.label === 'draw') usable = eq * 1.05;
   const numbers = { equity: eq, need, pot, toCall };
-  const math = `Calling costs ${toCall} to win a pot of ${pot}, so you need to win ${pct(need)} of the time. Against the hands they would bet this way, you win about ${pct(eq)}.`;
+  const math = `Calling costs ${toCall} to win ${pot}, so it pays off if you win more than ${odds(need).replace('about ', '')}. Against the hands they would bet like this, you win ${odds(eq)}.`;
   const what = `You have ${hand.name}.`;
   const strong = hand.label === 'monster' ? eq >= 0.6 : eq >= 0.75;
   let result;
@@ -441,7 +442,7 @@ export function valueAdvice({ hole, board, pot, opponents, rng, iterations = 900
   const callers = opponents.filter((o) => o.style === 'caller').length;
   const allTight = opponents.every((o) => o.style === 'tight');
   const numbers = { equity: eq, pot };
-  const what = `You have ${hand.name}, and you still win about ${pct(eq)} when they call.`;
+  const what = `You have ${hand.name}. When they call, you still win ${odds(eq)}.`;
   const river = board.length === 5;
   let result;
   if (hand.label === 'monster' && eq >= 0.6) {
@@ -477,7 +478,7 @@ export function bluffAdvice({ hole, board, pot, opponents, rng, iterations = 900
   const edge = (evBet - evCheck) / pot;
   const need = bet / (pot + bet);
   const numbers = { equity: eqCalled, foldChance: foldAll, need, pot, bet };
-  const folds = `A half-pot bluff needs everyone to fold ${pct(need)} of the time; here expect about ${pct(foldAll)}.`;
+  const folds = `A half-pot bluff pays off if everyone folds more than ${odds(need).replace('about ', '')}. Here expect them all to fold ${odds(foldAll)}.`;
   const outs = draw ? ` Your ${hand.draws.text.join(' and ')} gives a backup (${hand.draws.outs} cards help).` : river ? ' No more cards are coming.' : '';
   let best, close;
   if (opponents.length >= 3 && !draw) { best = 'check'; close = []; }

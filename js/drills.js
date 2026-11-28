@@ -2,8 +2,9 @@
 import { newDeck, shuffle, pick, randInt, equity } from './cards.js';
 import {
   POSITIONS, STYLES, LABELS, LABEL_HELP, handCode, percentile, classify, preflopAdvice,
-  facingBetAdvice, valueAdvice, bluffAdvice, grade, pct, streetName,
+  facingBetAdvice, valueAdvice, bluffAdvice, grade, streetName,
 } from './strategy.js';
+import { odds } from './words.js';
 
 export const ROUND_SIZE = 10;
 const BB = 2;
@@ -83,7 +84,7 @@ function strengthSpot(rng) {
   }, rng);
   const c = classify(hole, board);
   const eq = equity(hole, board, [null], 1500, rng);
-  const reason = `This is ${c.name}: ${c.label}. ${c.note} ${LABEL_HELP[c.label]} Against one random hand you win about ${pct(eq)}; against someone betting hard it is usually much less.`;
+  const reason = `This is ${c.name}: ${c.label}. ${c.note} ${LABEL_HELP[c.label]} Against one random hand you would win ${odds(eq)}; against someone betting hard it is usually much less.`;
   return {
     skill: 'strength', hole, board, story: `You are on the ${streetName(board)}.`,
     question: 'How strong is your hand here?',

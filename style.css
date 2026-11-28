@@ -83,6 +83,10 @@ body[data-side=left] aside { right: auto; left: 0; }
 .seat-help { margin: 8px 0; }
 summary { cursor: pointer; color: var(--accent); padding: 8px 0; }
 
+.step { margin-top: 10px; }
+.step p[role=status]:empty { display: none; }
+.feedback summary { font-size: 13px; padding: 4px 0; }
+
 /* Table: you at the bottom, others around an oval */
 .table-info { text-align: center; }
 .round-table { position: relative; height: 520px; max-width: 700px; margin: 4px auto 0; }

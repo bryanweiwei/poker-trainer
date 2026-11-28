@@ -94,8 +94,9 @@ const SHEET = [
   ['After the flop', [
     'One pair is a medium hand, not a monster. Keep the pot sensible.',
     'Strong hand? Bet it, about ¾ of the pot against players who call.',
-    'Facing a bet: price = call ÷ (pot after the bet + call). Win more often than that, call.',
-    'Draw odds: with one card to come, outs × 2 ≈ your % chance. A flush draw is about 18-20%.',
+    'Facing a bet, ask three things: what do I have, what would they bet like this, and is the price cheap?',
+    'A small bet is cheap to call. A bet as big as the pot needs you to win 1 time in 3.',
+    'Waiting for one more card? A flush or open straight draw arrives about 1 time in 5.',
   ]],
   ['Bluffing', [
     'Do not bluff players who call a lot.',
