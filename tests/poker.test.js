@@ -7,6 +7,7 @@ import { createTable, startHand, act, legalActions, buildPots } from '../js/engi
 import { botAction } from '../js/bots.js';
 import { coachSpot, gradeAction } from '../js/coach.js';
 import { formatRecord } from '../js/log.js';
+import { RANKINGS, rankingIndex } from '../js/side.js';
 
 const score = (s) => evaluate(parseCards(s));
 
@@ -215,4 +216,11 @@ test('a logged hand reads back on its own', () => {
   assert.match(text, /hand #4/);
   assert.match(text, /As Ks/);
   assert.match(text, /Coach: good/);
+});
+
+test('hand rankings panel highlights the right row', () => {
+  RANKINGS.forEach(([name, , example], i) => assert.equal(rankingIndex(parseCards(example)), i, name));
+  assert.equal(rankingIndex(parseCards('7s 7h')), 8);
+  assert.equal(rankingIndex(parseCards('As 7h')), 9);
+  assert.equal(rankingIndex([]), -1);
 });

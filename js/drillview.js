@@ -1,6 +1,8 @@
 import { DRILLS, ROUND_SIZE, makeSpot, gradeSpot } from './drills.js';
 import { saveRecord } from './log.js';
 import { el, cardRow, feedback, logTools } from './ui.js';
+import { setCurrentCards } from './side.js';
+import { seatHelp } from './seats.js';
 
 export function drillView(root, skill) {
   let n = 0;
@@ -42,17 +44,19 @@ export function drillView(root, skill) {
       el('h1', {}, DRILLS[skill].title),
       el('p', { class: 'dim small' }, `Spot ${n} of ${ROUND_SIZE}`),
       el('div', { class: 'panel' },
-        spot.position ? el('p', {}, `Your seat: ${spot.position}`) : null,
+        spot.position ? seatHelp(spot.position) : null,
         el('p', {}, spot.story),
         spot.board.length ? [el('div', { class: 'label' }, 'Board'), cardRow(spot.board)] : null,
         el('div', { class: 'label' }, 'Your cards'), cardRow(spot.hole),
         el('p', {}, el('strong', {}, spot.question)),
         el('div', { class: 'choices' }, buttons),
         result));
+    setCurrentCards([...spot.hole, ...spot.board]);
     window.scrollTo(0, 0);
   };
 
   const summary = () => {
+    setCurrentCards([]);
     root.replaceChildren(
       el('h1', {}, 'Round done'),
       el('div', { class: 'panel' },

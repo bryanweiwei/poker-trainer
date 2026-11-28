@@ -4,6 +4,8 @@ import { coachSpot, gradeAction, adviceWords, CHOICE_WORDS } from './coach.js';
 import { STYLES } from './strategy.js';
 import { saveRecord } from './log.js';
 import { el, cardRow, feedback, logTools } from './ui.js';
+import { setCurrentCards } from './side.js';
+import { seatHelp } from './seats.js';
 
 const BOT_DELAY = 650;
 const SEATS = [
@@ -148,7 +150,9 @@ function seatBox(i) {
   const h = table.hand, p = table.players[i], s = h.seats[i];
   const shown = h.done && h.results.shown.some((x) => x.seat === i);
   const reveal = p.hero || shown || (h.done && root?.dataset.reveal === 'yes');
-  return el('div', { class: `seat${p.hero ? ' hero' : ''}${h.toAct === i ? ' turn' : ''}${s.folded ? ' folded' : ''}` },
+  // Seat 0 (you) sits at the bottom; the others follow clockwise, the way play moves.
+  return el('div', { class: `seat at-${i}${p.hero ? ' hero' : ''}${h.toAct === i ? ' turn' : ''}${s.folded ? ' folded' : ''}` },
+    s.position === 'BTN' ? el('span', { class: 'dealer', title: 'Dealer' }, 'D') : null,
     el('div', { class: 'who' }, `${p.name} · ${s.position}`),
     p.style ? el('div', { class: 'dim small' }, STYLES[p.style].name) : null,
     cardRow(reveal ? s.hole : [null, null], !p.hero),
@@ -170,6 +174,7 @@ function render() {
   if (!root) return;
   const h = table.hand;
   const myTurn = !h.done && h.toAct === 0;
+  setCurrentCards([...h.seats[0].hole, ...h.board]);
   const hints = el('input', { type: 'checkbox', checked: hintsOn() });
   hints.addEventListener('change', () => {
     localStorage.setItem('poker.hints', hints.checked ? 'on' : 'off');
@@ -194,13 +199,14 @@ function render() {
   }
 
   root.replaceChildren(
-    el('div', { class: 'felt' }, [1, 2, 3, 4, 5].map(seatBox),
-      el('div', { class: 'seat dim' }, el('div', {}, 'Play chips'), el('div', {}, `Blinds ${table.smallBlind}/${table.bigBlind}`),
-        table.players[0].rebuys ? el('div', {}, `Rebuys: ${table.players[0].rebuys}`) : null)),
-    el('div', { class: 'board' }, cardRow(h.board), el('div', { class: 'chip' }, `Pot ${potSize(h)}`)),
-    el('div', { class: 'felt' }, el('div', {}), seatBox(0), el('div', {})),
+    el('p', { class: 'dim small table-info' }, `Play chips · Blinds ${table.smallBlind}/${table.bigBlind} · Play moves clockwise${table.players[0].rebuys ? ` · Rebuys: ${table.players[0].rebuys}` : ''}`),
+    el('div', { class: 'round-table' },
+      el('div', { class: 'felt' }),
+      el('div', { class: 'board' }, cardRow(h.board), el('div', { class: 'chip' }, `Pot ${potSize(h)}`)),
+      h.seats.map((_, i) => seatBox(i))),
     controls,
     el('label', { class: 'toggle' }, hints, 'Show coach after each decision'),
     coachPanel() || '',
+    seatHelp(h.seats[0].position),
     logTools(record));
 }

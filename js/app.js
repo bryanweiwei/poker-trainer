@@ -2,6 +2,7 @@ import { DRILLS } from './drills.js';
 import { drillView } from './drillview.js';
 import { tableView } from './tableview.js';
 import { homeView, leaksView, logView, sheetView } from './pages.js';
+import { initSide, setCurrentCards } from './side.js';
 import { sync, onLogChange, serverState, allRecords } from './log.js';
 
 const view = document.getElementById('view');
@@ -11,6 +12,7 @@ let leave = null;
 function route() {
   if (leave) leave();
   leave = null;
+  setCurrentCards([]);
   const [page, arg] = location.hash.slice(1).split('/');
   // A fresh container per screen, so old timers cannot draw over the new one.
   const root = document.createElement('div');
@@ -36,6 +38,7 @@ function showStatus() {
     : serverState === 'offline' ? 'Hands are saved on this device only.' : '';
 }
 
+initSide(document.getElementById('side'), document.getElementById('side-toggle'));
 window.addEventListener('hashchange', route);
 onLogChange(showStatus);
 route();

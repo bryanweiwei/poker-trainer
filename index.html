@@ -19,8 +19,14 @@
       <a href="#sheet">Cheat sheet</a>
     </nav>
   </header>
-  <main id="view"></main>
-  <footer id="status"></footer>
+  <div class="layout">
+    <div class="content">
+      <div class="side-bar"><button id="side-toggle" aria-controls="side">Hand rankings</button></div>
+      <main id="view"></main>
+      <footer id="status"></footer>
+    </div>
+    <aside id="side" aria-label="Hand rankings" hidden></aside>
+  </div>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>
